@@ -274,4 +274,4 @@ test_that("hazard_tmle works with >2 treatments", {
   expect_equal(names(fit2$trtMod)[2], "I(trt = 1) ~ adjustVars")
   expect_equal(length(fit2$trtMod), 2)
 
-}
+})
