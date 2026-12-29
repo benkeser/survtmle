@@ -57,7 +57,7 @@ getHazardInfluenceCurve <- function(dataList, dat, allJ, ofInterestJ, nJ,
       thisD <- NULL
       for (jTild in allJ) {
         H <- paste0("H", j, ".j", ifelse(jTild == j, "Self", "NotSelf"), ".z", z)
-        thisD <- cbind(thisD, dataList[[1]][[H]] / (1 - dataList[[1]][[paste0("hazNot", j)]]) *
+        thisD <- cbind(thisD, dataList[[1]][[H]] *
           (dataList[[1]][[paste0("N", jTild)]] - dataList[[1]][[paste0("Q", jTild, "Haz")]]))
       }
       if(length(na_ftime_idx) > 0){
