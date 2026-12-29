@@ -366,7 +366,7 @@ hazard_tmle <- function(ftime,
   }
 
   # calculate point estimate
-  est <- rowNames <- NULL
+  est <- rowNames <- icNames <- NULL
   for (j in ofInterestJ) {
     for (z in uniqtrt) {
       eval(parse(text = paste(
@@ -375,9 +375,14 @@ hazard_tmle <- function(ftime,
         sep = ""
       )))
       rowNames <- c(rowNames, paste(c(z, j), collapse = " "))
+      icNames <- c(icNames, paste0("D.j", j, ".z", z))
     }
   }
   row.names(est) <- rowNames
+
+  # put influence curves in the same order as the point estimates
+  infCurves <- infCurves[, icNames, drop = FALSE]
+  meanIC <- meanIC[icNames]
 
   # calculate standard error
   var <- t(as.matrix(infCurves)) %*% as.matrix(infCurves) / n^2
