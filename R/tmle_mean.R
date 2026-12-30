@@ -238,7 +238,8 @@ mean_tmle <- function(ftime,
     glm.family = glm.family,
     cvControl = cvControl,
     returnModels = returnModels,
-    gtol = gtol
+    gtol = gtol,
+    trtOfInterest = trtOfInterest
   )
   dataList <- censOut$dataList
   ctimeMod <- censOut$ctimeMod
